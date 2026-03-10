@@ -1,0 +1,46 @@
+{
+  "name": "openclaw-feishu-webhook",
+  "version": "1.0.0",
+  "description": "Feishu Webhook Channel Plugin for OpenClaw - receive events via HTTP webhook",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "openclaw",
+    "feishu",
+    "webhook",
+    "channel",
+    "lark"
+  ],
+  "author": "Steven",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/weapon3k/openclaw-feishu-webhook.git"
+  },
+  "openclaw": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "crypto-js": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

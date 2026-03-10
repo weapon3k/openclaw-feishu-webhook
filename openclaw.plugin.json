@@ -1,0 +1,73 @@
+{
+  "id": "feishu-webhook",
+  "name": "飞书 Webhook 频道",
+  "description": "通过 HTTP Webhook 接收飞书事件回调的 Channel 插件",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://github.com/your-org/openclaw-feishu-webhook",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/openclaw-feishu-webhook.git"
+  },
+  "keywords": [
+    "openclaw",
+    "feishu",
+    "lark",
+    "webhook",
+    "channel"
+  ],
+  "configSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "title": "启用插件"
+      },
+      "accounts": {
+        "type": "object",
+        "title": "账户配置",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "appId": {
+              "type": "string",
+              "title": "App ID"
+            },
+            "webhookPath": {
+              "type": "string",
+              "default": "/webhook/feishu",
+              "title": "Webhook 路径"
+            }
+          },
+          "required": ["appId"]
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": {
+      "label": "启用",
+      "description": "是否启用此插件"
+    },
+    "accounts": {
+      "label": "账户",
+      "description": "飞书应用账户配置"
+    }
+  },
+  "channel": {
+    "id": "feishu-webhook",
+    "label": "飞书 Webhook",
+    "selectionLabel": "飞书 Webhook",
+    "docsPath": "/channels/feishu-webhook",
+    "blurb": "通过 Webhook 接收飞书事件回调",
+    "aliases": ["feishu-wh", "feishu-webhook"],
+    "order": 30
+  },
+  "hooks": {
+    "before_agent_start": true,
+    "before_prompt_build": false
+  }
+}
